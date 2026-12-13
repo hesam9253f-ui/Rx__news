@@ -1,0 +1,70 @@
+/* RX News - Main Styles */
+
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #788398;
+  --primary: #3867f5;
+  --border: #e8ebf2;
+  --radius: 16px;
+  --font: "Vazirmatn", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+#main-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+#bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  min-height: 68px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
