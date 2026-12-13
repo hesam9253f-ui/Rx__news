@@ -1,33 +1,102 @@
-/* RX News - Responsive Design */
+/* =================================
+   RX NEWS - RESPONSIVE DESIGN
+================================= */
+
+/* Small Phones */
+
+@media (max-width: 380px) {
+  #main-content {
+    padding: 10px;
+  }
+
+  #app-header {
+    padding: 10px 12px;
+  }
+
+  #bottom-navigation button {
+    font-size: 10px;
+  }
+
+  .page-header h1 {
+    font-size: 19px;
+  }
+
+  .news-card {
+    padding: 12px;
+  }
+}
+
+/* Mobile */
 
 @media (max-width: 600px) {
   #main-content {
-    padding: 12px;
+    padding: 14px;
   }
 
   #app {
-    padding-bottom: 76px;
+    padding-bottom: 82px;
   }
 
   #bottom-navigation {
-    min-height: 64px;
+    min-height: 68px;
+  }
+
+  .page-header {
+    margin-bottom: 18px;
+  }
+
+  .news-card {
+    margin-bottom: 12px;
   }
 }
 
-@media (min-width: 768px) {
+/* Tablet */
+
+@media (min-width: 601px) and (max-width: 900px) {
   #main-content {
-    padding: 24px;
+    max-width: 760px;
+    padding: 22px;
+  }
+
+  #bottom-navigation {
+    max-width: 760px;
+    right: 50%;
+    transform: translateX(50%);
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
   }
 }
 
-@media (min-width: 1024px) {
+/* Desktop */
+
+@media (min-width: 901px) {
   #main-content {
     max-width: 900px;
+    padding: 28px;
+  }
+
+  #app {
+    padding-bottom: 90px;
+  }
+
+  #bottom-navigation {
+    max-width: 650px;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+/* Landscape */
+
+@media (max-height: 450px) and (orientation: landscape) {
+  #bottom-navigation {
+    min-height: 55px;
+  }
+
+  #app {
+    padding-bottom: 65px;
   }
 }
