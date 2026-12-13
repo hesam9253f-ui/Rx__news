@@ -1,0 +1,11 @@
+{
+  "name": "RX News",
+  "short_name": "RX News",
+  "description": "خبرخوان فارسی RX News",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#3867f5"
+}
