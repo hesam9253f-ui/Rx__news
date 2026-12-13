@@ -1,37 +1,51 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="RX News؛ تجربه‌ای مدرن برای دنبال کردن اخبار">
+  <meta name="theme-color" content="#3867f5">
+  <meta name="description" content="RX News؛ خبرخوان فارسی مدرن">
 
-  <title>RX News | خبرخوان هوشمند</title>
+  <title>RX News | خبرخوان فارسی</title>
 
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+
 </head>
 
 <body>
 
   <div id="app">
+
+    <!-- Header -->
     <header id="app-header"></header>
 
+    <!-- Main Content -->
     <main id="main-content">
       <section id="home-page"></section>
     </main>
 
-    <nav id="bottom-navigation"></nav>
-
+    <!-- Side Menu -->
     <aside id="side-menu"></aside>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-navigation" aria-label="ناوبری اصلی"></nav>
+
   </div>
 
+  <!-- JavaScript -->
   <script src="js/settings.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/app.js" defer></script>
