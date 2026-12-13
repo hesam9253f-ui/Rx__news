@@ -1,0 +1,33 @@
+/* RX News - Responsive Design */
+
+@media (max-width: 600px) {
+  #main-content {
+    padding: 12px;
+  }
+
+  #app {
+    padding-bottom: 76px;
+  }
+
+  #bottom-navigation {
+    min-height: 64px;
+  }
+}
+
+@media (min-width: 768px) {
+  #main-content {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #main-content {
+    max-width: 900px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
