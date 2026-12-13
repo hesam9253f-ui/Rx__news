@@ -1,18 +1,58 @@
-/* RX News - Settings */
+/* =================================
+   RX NEWS - SETTINGS MANAGER
+================================= */
 
 const RXSettings = {
-  theme: localStorage.getItem("rx-theme") || "light",
+  defaults: {
+    theme: "light",
+    fontSize: "normal",
+    notifications: true
+  },
 
-  setTheme(theme) {
-    if (!["light", "dark"].includes(theme)) return;
+  get(key) {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("rx-settings") || "{}"
+      );
 
-    this.theme = theme;
-    localStorage.setItem("rx-theme", theme);
+      return saved[key] ?? this.defaults[key];
+    } catch {
+      return this.defaults[key];
+    }
+  },
+
+  set(key, value) {
+    if (!(key in this.defaults)) return;
+
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("rx-settings") || "{}"
+      );
+
+      saved[key] = value;
+
+      localStorage.setItem(
+        "rx-settings",
+        JSON.stringify(saved)
+      );
+
+      this.apply();
+    } catch {
+      console.warn("RX Settings could not be saved.");
+    }
+  },
+
+  apply() {
+    const theme = this.get("theme");
+
     document.documentElement.dataset.theme = theme;
+
+    document.documentElement.dataset.fontSize =
+      this.get("fontSize");
   },
 
   init() {
-    this.setTheme(this.theme);
+    this.apply();
   }
 };
 
