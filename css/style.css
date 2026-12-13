@@ -1,15 +1,42 @@
-/* RX News - Main Styles */
+/* =================================
+   RX NEWS - MAIN DESIGN SYSTEM
+================================= */
 
 :root {
-  --bg: #f4f6fa;
+  --bg: #f4f6fb;
   --surface: #ffffff;
+  --surface-soft: #edf1f8;
   --text: #172033;
   --muted: #788398;
   --primary: #3867f5;
-  --border: #e8ebf2;
-  --radius: 16px;
+  --primary-soft: #e9efff;
+  --border: #e7eaf1;
+  --danger: #e5484d;
+  --success: #16a36a;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+
   --font: "Vazirmatn", sans-serif;
+  --shadow: 0 8px 28px rgba(25, 45, 85, 0.06);
 }
+
+/* Dark Theme */
+
+:root[data-theme="dark"] {
+  --bg: #0e1420;
+  --surface: #171f2e;
+  --surface-soft: #202b3d;
+  --text: #edf2fb;
+  --muted: #9aa8bd;
+  --primary: #7090ff;
+  --primary-soft: #26375f;
+  --border: #293448;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* Reset */
 
 * {
   margin: 0;
@@ -22,11 +49,13 @@ html {
 }
 
 body {
-  font-family: var(--font);
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
+  font-family: var(--font);
   direction: rtl;
-  min-height: 100vh;
+  line-height: 1.8;
+  transition: background 0.25s, color 0.25s;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -37,6 +66,7 @@ textarea {
 }
 
 button {
+  border: none;
   cursor: pointer;
 }
 
@@ -45,18 +75,42 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Main App */
+
 #app {
   width: 100%;
   min-height: 100vh;
-  padding-bottom: 80px;
+  padding-bottom: 88px;
+}
+
+#app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 #main-content {
   width: 100%;
-  max-width: 760px;
+  max-width: 850px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 18px;
+  min-height: 70vh;
 }
+
+/* Bottom Navigation */
 
 #bottom-navigation {
   position: fixed;
@@ -64,7 +118,136 @@ a {
   right: 0;
   left: 0;
   z-index: 100;
-  min-height: 68px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 5px;
   background: var(--surface);
   border-top: 1px solid var(--border);
+  box-shadow: 0 -5px 25px rgba(20, 35, 65, 0.04);
+}
+
+#bottom-navigation button {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 2px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+}
+
+#bottom-navigation button.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Side Menu */
+
+#side-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 200;
+}
+
+/* Page Elements */
+
+.page-header {
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.page-header p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Cards */
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.news-card h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.news-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Buttons */
+
+.primary-button {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.secondary-button {
+  background: var(--surface-soft);
+  color: var(--text);
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+}
+
+/* Inputs */
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+}
+
+/* Empty State */
+
+.empty-state {
+  padding: 35px 18px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Utility */
+
+.hidden {
+  display: none !important;
+}
+
+.text-muted {
+  color: var(--muted);
 }
