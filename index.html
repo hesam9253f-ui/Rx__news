@@ -1,53 +1,105 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#3867f5">
-  <meta name="description" content="RX News؛ خبرخوان فارسی مدرن">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="RX News - تجربه‌ای مدرن برای دنبال کردن اخبار">
 
-  <title>RX News | خبرخوان فارسی</title>
+  <title>RX News | اخبار روز</title>
 
-  <!-- Web App Manifest -->
   <link rel="manifest" href="manifest.json">
-
-  <!-- Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
   <div id="app">
 
-    <!-- Header -->
-    <header id="app-header"></header>
+    <header class="app-header">
 
-    <!-- Main Content -->
+      <div class="header-right">
+        <button id="menu-button" aria-label="باز کردن منو">
+          <span>☰</span>
+        </button>
+
+        <div class="brand">
+          <h1>RX <span>News</span></h1>
+          <p>رسانه‌ای برای آگاهی</p>
+        </div>
+      </div>
+
+      <div class="header-left">
+        <span id="connection-status">در حال بررسی اتصال...</span>
+        <span id="current-date"></span>
+      </div>
+
+    </header>
+
     <main id="main-content">
-      <section id="home-page"></section>
+      <section class="welcome-section">
+        <h2>به RX News خوش آمدید</h2>
+        <p>آخرین اخبار را در یک محیط ساده و مدرن دنبال کنید.</p>
+      </section>
     </main>
 
-    <!-- Side Menu -->
-    <aside id="side-menu"></aside>
+    <aside id="side-menu" class="side-menu"></aside>
 
-    <!-- Bottom Navigation -->
-    <nav id="bottom-navigation" aria-label="ناوبری اصلی"></nav>
+    <nav class="bottom-navigation">
+
+      <button data-page="home" class="active">
+        <span>⌂</span>
+        <small>خانه</small>
+      </button>
+
+      <button data-page="categories">
+        <span>▦</span>
+        <small>دسته‌بندی</small>
+      </button>
+
+      <button data-page="search">
+        <span>⌕</span>
+        <small>جست‌وجو</small>
+      </button>
+
+      <button data-page="saved">
+        <span>♡</span>
+        <small>ذخیره‌شده‌ها</small>
+      </button>
+
+      <button data-page="settings">
+        <span>⚙</span>
+        <small>تنظیمات</small>
+      </button>
+
+    </nav>
 
   </div>
 
-  <!-- JavaScript -->
   <script src="js/settings.js" defer></script>
   <script src="js/navigation.js" defer></script>
+  <script src="js/news-data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/news-renderer.js" defer></script>
+  <script src="js/news-detail.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/saved.js" defer></script>
+  <script src="js/categories.js" defer></script>
+  <script src="js/side-menu.js" defer></script>
+  <script src="js/connection.js" defer></script>
+  <script src="js/refresh.js" defer></script>
+  <script src="js/share.js" defer></script>
+  <script src="js/date-time.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+  <script src="js/news-filter.js" defer></script>
   <script src="js/app.js" defer></script>
 
 </body>
